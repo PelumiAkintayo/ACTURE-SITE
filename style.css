@@ -1,0 +1,225 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+
+nav {
+    background: #111;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #4db6ac;
+}
+
+.hero {
+    background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1500&q=60')
+                center/cover no-repeat;
+    padding: 80px 20px;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    margin: 0;
+}
+
+.content {
+    padding: 50px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.card button {
+    margin-top: 10px;
+    padding: 10px 15px;
+    background: #4db6ac;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.card button:hover {
+    background: #3a8d85;
+}
+
+.contact-form {
+    display: grid;
+    gap: 10px;
+    max-width: 400px;
+    margin: auto;
+}
+
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+
+
+
+/* ------------ GLOBAL ------------ */
+:root {
+    --bg: #f4f4f4;
+    --text: #222;
+    --card: white;
+    --accent: #4db6ac;
+}
+
+body.dark {
+    --bg: #181818;
+    --text: #eaeaea;
+    --card: #242424;
+    --accent: #80cbc4;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    font-family: Arial;
+    transition: background .4s, color .4s;
+}
+
+/* ------------ NAV ------------ */
+nav {
+    background: #111;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+}
+
+nav .active {
+    color: var(--accent);
+}
+
+#darkToggle,
+#openCart {
+    background: var(--accent);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: .3s;
+}
+
+#darkToggle:hover,
+#openCart:hover {
+    opacity: .8;
+}
+
+/* ------------ PRODUCT GRID ------------ */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+    text-align: center;
+    transform: translateY(15px);
+    opacity: 0;
+    animation: fadeUp .6s forwards;
+}
+
+@keyframes fadeUp {
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.card button {
+    margin-top: 10px;
+    padding: 10px 15px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.card button:hover {
+    transform: scale(1.05);
+}
+
+/* ------------ FILTERS ------------ */
+.filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.filters input,
+.filters select {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #aaa;
+    flex: 1;
+}
+
+/* ------------ CART PANEL ------------ */
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 350px;
+    height: 100%;
+    background: var(--card);
+    box-shadow: -3px 0 15px rgba(0,0,0,0.2);
+    padding: 20px;
+    transition: right .4s;
+    overflow-y: auto;
+    z-index: 999;
+}
+
+.cart-panel.visible {
+    right: 0;
+}
+
+.cart-panel button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* TOTAL */
+.total {
+    font-size: 1.2rem;
+    margin-top: 15px;
+}

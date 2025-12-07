@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTURE | Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <button id="darkToggle">🌙</button>
+
+        <a href="index.html">Home</a>
+        <a href="shop.html" class="active">Shop</a>
+        <a href="rent.html">Rent</a>
+        <a href="repair.html">Repair</a>
+        <a href="contact.html">Contact</a>
+
+        <button id="darkToggle">🌙</button>
+        <button id="openCart">🛒 Cart (<span id="cartCount">0</span>)</button>
+    </nav>
+
+    <section class="content shop">
+
+        <h2>Shop Gear</h2>
+
+        <!-- SEARCH + FILTERS -->
+        <div class="filters">
+            <input type="text" id="searchInput" placeholder="Search products...">
+
+            <select id="filterCategory">
+                <option value="all">All Categories</option>
+                <option value="camping">Camping</option>
+                <option value="winter">Winter</option>
+                <option value="water">Water Sports</option>
+            </select>
+        </div>
+
+        <!-- PRODUCT GRID -->
+        <div id="productGrid" class="grid"></div>
+    </section>
+
+    <!-- SHOPPING CART PANEL -->
+    <div id="cartPanel" class="cart-panel hidden">
+        <h3>Your Cart</h3>
+        <div id="cartItems"></div>
+        <p class="total">Total: $<span id="cartTotal">0.00</span></p>
+        <button id="checkoutBtn">Checkout</button>
+        <button id="closeCart">Close</button>
+    </div>
+
+    <footer>© 2025 ACTURE</footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
